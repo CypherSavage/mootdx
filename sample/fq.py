@@ -117,7 +117,7 @@ def QA_fetch_get_stock_day(code, start_date, end_date, if_fq='00', level='day', 
 
             data['date'] = data.index
             data['if_trade'].fillna(value=False, inplace=True)
-            data = data.fillna(method='ffill')
+            data = data.ffill()
             data = pd.concat([data, info[['fenhong', 'peigu', 'peigujia', 'songzhuangu']][bfq_data.index[0]:]], axis=1)
             data = data.fillna(0)
 
@@ -153,7 +153,7 @@ def QA_fetch_get_stock_day(code, start_date, end_date, if_fq='00', level='day', 
 
             data['date'] = data.index
             data['if_trade'].fillna(value=False, inplace=True)
-            data = data.fillna(method='ffill')
+            data = data.ffill()
             data = pd.concat([data, info[['fenhong', 'peigu', 'peigujia',
                                           'songzhuangu']][bfq_data.index[0]:end_date]], axis=1)
             data = data.fillna(0)
@@ -189,7 +189,7 @@ def QA_fetch_get_stock_day(code, start_date, end_date, if_fq='00', level='day', 
 
             data['date'] = data.index
             data['if_trade'].fillna(value=False, inplace=True)
-            data = data.fillna(method='ffill')
+            data = data.ffill()
             data = pd.concat([data, info[['fenhong', 'peigu', 'peigujia',
                                           'songzhuangu']][bfq_data.index[0]:]], axis=1)
             data = data.fillna(0)
@@ -227,7 +227,7 @@ def QA_fetch_get_stock_day(code, start_date, end_date, if_fq='00', level='day', 
 
             data['date'] = data.index
             data['if_trade'].fillna(value=False, inplace=True)
-            data = data.fillna(method='ffill')
+            data = data.ffill()
             data = pd.concat([data, info[['fenhong', 'peigu', 'peigujia',
                                           'songzhuangu']][bfq_data.index[0]:end_date]], axis=1)
             data = data.fillna(0)
